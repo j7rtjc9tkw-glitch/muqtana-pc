@@ -24,6 +24,86 @@
 
     .wrap { max-width: 1220px; margin: auto; }
 
+    /* واجهة الترحيب في مُقْتَنَى */
+    .welcome-screen {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(9, 13, 22, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 22px;
+      padding: 34px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .welcome-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: bold;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .welcome-screen h2 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      color: #f8fafc;
+    }
+    .welcome-screen h2 span { color: #38bdf8; }
+    .welcome-screen p {
+      margin: 0 auto 22px;
+      max-width: 720px;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+    .welcome-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 860px;
+      margin: 0 auto 22px;
+      text-align: right;
+    }
+    @media (max-width: 720px) { .welcome-features { grid-template-columns: 1fr; } }
+    .w-feat {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid #263244;
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .w-feat strong { display: block; color: #38bdf8; font-size: 13px; margin-bottom: 4px; }
+    .w-feat span { display: block; color: #94a3b8; font-size: 12px; line-height: 1.55; }
+    .welcome-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .w-btn-primary {
+      background: #38bdf8;
+      color: #070b14;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .w-btn-primary:hover { background: #0ea5e9; }
+    .w-btn-ghost {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .w-btn-ghost:hover { border-color: #38bdf8; color: #38bdf8; }
+
     .hero-slide {
       background: linear-gradient(135deg, rgba(17, 24, 39, 0.94), rgba(15, 23, 42, 0.88));
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -126,13 +206,47 @@
 
     .ctrl { margin-bottom: 13px; }
     .ctrl:last-child { margin-bottom: 0; }
-    label { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
+    label { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
     select, input[type="number"], input[type="text"], textarea {
       width: 100%; padding: 10px 12px; border-radius: 8px;
       background: #090d16; color: #fff; border: 1px solid #374151; font-size: 13px;
     }
-    textarea { min-height: 120px; line-height: 1.65; resize: vertical; }
+    textarea { min-height: 155px; line-height: 1.65; resize: vertical; }
     select:focus, input:focus, textarea:focus { outline: none; border-color: #38bdf8; }
+
+    .periph-card {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .periph-card:last-child { margin-bottom: 0; }
+    .periph-top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .periph-title { font-size: 13.5px; font-weight: bold; color: #e2e8f0; }
+    .periph-cap-badge {
+      font-size: 11.5px; font-weight: bold; color: #34d399;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 2px 9px; border-radius: 999px;
+    }
+    .periph-cap-badge.warn {
+      color: #fbbf24; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.35);
+    }
+    .cap-slider-row {
+      display: grid; grid-template-columns: 1fr 96px; gap: 10px; align-items: center; margin: 8px 0 10px;
+    }
+    input[type="range"] {
+      width: 100%; accent-color: #38bdf8; cursor: pointer; margin: 0;
+    }
+    .cap-num-input {
+      padding: 6px 8px !important; font-size: 12.5px !important; text-align: center;
+    }
+    .periph-status {
+      font-size: 11.5px; color: #94a3b8; margin-top: 6px; line-height: 1.5;
+    }
 
     .custom-budget-row { display: flex; gap: 8px; }
     .custom-budget-row button {
@@ -201,7 +315,10 @@
     .fps-box strong { display: block; color: #93c5fd; font-size: 12px; margin-bottom: 4px; }
     .fps-box span { color: #34d399; font-weight: bold; font-size: 13px; }
 
-    .store-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .links-subhead {
+      font-size: 12px; color: #94a3b8; margin: 10px 0 4px; font-weight: bold;
+    }
+    .store-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .store-link {
       display: inline-block; text-decoration: none; font-size: 12px; font-weight: bold;
       padding: 8px 12px; border-radius: 8px; transition: 0.15s;
@@ -210,8 +327,14 @@
     .link-amazon:hover { background: #d97706; }
     .link-noon { background: #fde047; color: #090d16; }
     .link-noon:hover { background: #facc15; }
-    .link-search { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
-    .link-search:hover { border-color: #38bdf8; }
+    .link-ali { background: #ef4444; color: #ffffff; }
+    .link-ali:hover { background: #dc2626; }
+    .link-temu { background: #fb923c; color: #090d16; }
+    .link-temu:hover { background: #f97316; }
+    .link-pc { background: #0284c7; color: #ffffff; }
+    .link-pc:hover { background: #0369a1; }
+    .link-pc-alt { background: #0d9488; color: #ffffff; }
+    .link-pc-alt:hover { background: #0f766e; }
 
     .faq-item h3 { margin: 0 0 6px; font-size: 13.5px; color: #38bdf8; }
     .faq-item p { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.65; }
@@ -238,11 +361,40 @@
 </head>
 <body>
   <div class="wrap">
+    <!-- واجهة الترحيب في مُقْتَنَى -->
+    <section class="welcome-screen" id="welcomeScreen" aria-label="واجهة الترحيب في مقتنى">
+      <div class="welcome-tag">أهلاً بك في مُقْتَنَى</div>
+      <h2>مرحباً بك في منصة <span>مُقْتَنَى</span></h2>
+      <p>منصة متكاملة لاختيار تجميعات البيسي والشاشات والملحقات بأسعار استرشادية للسوق السعودي، مع تحديد ميزانية مستقلة لكل ملحق، مؤشر قوة ومقارنة فروقات، وروابط بحث مباشرة لمتاجر البيسي الموثوقة والمتاجر الكبرى.</p>
+
+      <div class="welcome-features">
+        <div class="w-feat">
+          <strong>تجميعات وشاشات وميزانيات</strong>
+          <span>اختر ميزانيتك (من 1,000 إلى 15,000 ر.س) أو حمّل تجميعة جاهزة واطّلع على مدى القوة وتوافق الطاقة.</span>
+        </div>
+        <div class="w-feat">
+          <strong>ميزانية مستقلة لكل ملحق</strong>
+          <span>اضبط حد السعر للكيبورد والماوس والسماعة والماوس باد بشكل منفصل.</span>
+        </div>
+        <div class="w-feat">
+          <strong>متاجر بيسي وردود جاهزة</strong>
+          <span>افتح روابط البحث في Infiniarc وSoftland وPC Park وغيرها أو انسخ ردك للزبون.</span>
+        </div>
+      </div>
+
+      <div class="welcome-actions">
+        <button type="button" class="w-btn-primary" onclick="enterMuqtana('build')">ابدأ بناء تجميعتك</button>
+        <button type="button" class="w-btn-ghost" onclick="enterMuqtana('presets')">التجميعات الجاهزة</button>
+        <button type="button" class="w-btn-ghost" onclick="enterMuqtana('peripherals')">حد ميزانية الملحقات</button>
+        <button type="button" class="w-btn-ghost" onclick="dismissWelcome()">دخول مباشر للمنصة</button>
+      </div>
+    </section>
+
     <!-- شريحة تعريفية تفاعلية -->
     <header class="hero-slide">
       <div class="brand-mark">مُقْتَنَى • اختيارات مدروسة للبيسي والشاشات</div>
       <h1 id="heroTitle">مُقْتَنَى — مختبر التجميعات والشاشات</h1>
-      <p id="heroDesc">منصة مُقْتَنَى لاختيار القطع والشاشات والملحقات، حساب الأسعار التقريبية، معرفة مدى القوة والفروقات، وتوليد روابط بحث للرد على الاستفسارات</p>
+      <p id="heroDesc">منصة مُقْتَنَى لاختيار القطع والشاشات والملحقات، تحديد ميزانية لكل ملحق، حساب الأسعار التقريبية في السوق السعودي، معرفة مدى القوة والفروقات، وتوليد روابط بحث لعدة متاجر</p>
       <div class="slide-dots">
         <button type="button" class="slide-pill active" onclick="setHeroSlide(0, this)">1. تجميعات + شاشات + ملحقات</button>
         <button type="button" class="slide-pill" onclick="setHeroSlide(1, this)">2. مؤشر القوة ومقارنة الفروقات</button>
@@ -265,19 +417,19 @@
     <!-- شريط الميزانيات السريعة -->
     <div class="budget-bar" data-group="presets build">
       <button type="button" class="budget-btn" onclick="applyPreset('budget')">
-        <strong>اقتصادية (~3,500 ر.س)</strong>
+        <strong>اقتصادية (~5,800 ر.س)</strong>
         <span>ألعاب 1080p واستخدام يومي</span>
       </button>
       <button type="button" class="budget-btn" onclick="applyPreset('mid')">
-        <strong>متوازنة (~5,600 ر.س)</strong>
+        <strong>متوازنة (~8,600 ر.س)</strong>
         <span>أداء قوي لـ 1440p وتعدد مهام</span>
       </button>
       <button type="button" class="budget-btn" onclick="applyPreset('high')">
-        <strong>عليا (~7,500 ر.س)</strong>
+        <strong>عليا (~11,200 ر.س)</strong>
         <span>ألعاب ثقيلة، 4K، ومونتاج</span>
       </button>
       <button type="button" class="budget-btn" onclick="applyPreset('creator')">
-        <strong>إنتاج ومونتاج (~6,500 ر.س)</strong>
+        <strong>إنتاج ومونتاج (~10,500 ر.س)</strong>
         <span>تركيز على المعالج والرام والتخزين</span>
       </button>
     </div>
@@ -286,16 +438,16 @@
       <!-- العمود الرئيسي: بناء التجميعة + الملحقات + التجميعات الجاهزة -->
       <div>
         <!-- شريحة 1: بناء التجميعة والشاشة -->
-        <section class="panel" data-group="build">
+        <section class="panel" id="sec-build" data-group="build">
           <h2 class="panel-title">
             <span>1. اختر قطع التجميعة والشاشة</span>
-            <span class="badge-tag">أسعار تقريبية</span>
+            <span class="badge-tag">أسعار استرشادية للسوق السعودي</span>
           </h2>
 
           <div class="ctrl">
-            <label for="customBudgetInput"><span>ميزانية تقريبية مخصصة (من 2,500 إلى 100,000 ر.س):</span></label>
+            <label for="customBudgetInput"><span>ميزانية تقريبية مخصصة (من 1,000 إلى 15,000 ر.س):</span></label>
             <div class="custom-budget-row">
-              <input type="number" id="customBudgetInput" placeholder="مثال: 6000" min="2500" max="100000" step="100">
+              <input type="number" id="customBudgetInput" placeholder="مثال: 8500" min="1000" max="15000" step="100">
               <button type="button" onclick="applyCustomBudget()">تطبيق</button>
             </div>
           </div>
@@ -312,35 +464,35 @@
           <div class="ctrl">
             <label for="cpuSelect"><span>المعالج (CPU):</span></label>
             <select id="cpuSelect" onchange="updateAll()">
-              <option value="Ryzen 5 7600,820,65,74">Ryzen 5 7600 (~820 ر.س — قوة 74/100)</option>
+              <option value="Ryzen 5 7600,850,65,74">Ryzen 5 7600 (~850 ر.س — قوة 74/100)</option>
               <option value="Ryzen 7 7800X3D,1650,120,91" selected>Ryzen 7 7800X3D (~1,650 ر.س — قوة 91/100)</option>
-              <option value="Core i7-14700K,1580,253,89">Core i7-14700K (~1,580 ر.س — قوة 89/100)</option>
+              <option value="Core i7-14700K,1950,253,89">Core i7-14700K (~1,950 ر.س — قوة 89/100)</option>
             </select>
           </div>
 
           <div class="ctrl">
             <label for="gpuSelect"><span>كرت الشاشة (GPU):</span></label>
             <select id="gpuSelect" onchange="updateAll()">
-              <option value="RTX 4060 8GB,1250,115,68">RTX 4060 8GB (~1,250 ر.س — قوة 68/100)</option>
-              <option value="RX 7800 XT 16GB,2050,263,84" selected>RX 7800 XT 16GB (~2,050 ر.س — قوة 84/100)</option>
-              <option value="RTX 4070 Super 12GB,2450,220,89">RTX 4070 Super 12GB (~2,450 ر.س — قوة 89/100)</option>
+              <option value="RTX 4060 8GB,1750,115,68">RTX 4060 8GB (~1,750 ر.س — قوة 68/100)</option>
+              <option value="RX 7800 XT 16GB,2850,263,84" selected>RX 7800 XT 16GB (~2,850 ر.س — قوة 84/100)</option>
+              <option value="RTX 4070 Super 12GB,3399,220,89">RTX 4070 Super 12GB (~3,399 ر.س — قوة 89/100)</option>
             </select>
           </div>
 
           <div class="ctrl">
             <label for="ramSelect"><span>الرام (RAM):</span></label>
             <select id="ramSelect" onchange="updateAll()">
-              <option value="16GB DDR5 (2x8GB),260,10,70">16GB DDR5 (~260 ر.س)</option>
-              <option value="32GB DDR5 (2x16GB),450,15,88" selected>32GB DDR5 (~450 ر.س)</option>
-              <option value="64GB DDR5 (2x32GB),820,25,96">64GB DDR5 (~820 ر.س)</option>
+              <option value="16GB DDR5 (2x8GB),1250,10,70">16GB DDR5 (~1,250 ر.س)</option>
+              <option value="32GB DDR5 (2x16GB),2450,15,88" selected>32GB DDR5 (~2,450 ر.س)</option>
+              <option value="64GB DDR5 (2x32GB),4200,25,96">64GB DDR5 (~4,200 ر.س)</option>
             </select>
           </div>
 
           <div class="ctrl">
             <label for="ssdSelect"><span>التخزين (NVMe SSD):</span></label>
             <select id="ssdSelect" onchange="updateAll()">
-              <option value="1TB NVMe Gen4,280,10">1TB NVMe Gen4 (~280 ر.س)</option>
-              <option value="2TB NVMe Gen4,520,12" selected>2TB NVMe Gen4 (~520 ر.س)</option>
+              <option value="1TB NVMe Gen4,320,10">1TB NVMe Gen4 (~320 ر.س)</option>
+              <option value="2TB NVMe Gen4,580,12" selected>2TB NVMe Gen4 (~580 ر.س)</option>
             </select>
           </div>
 
@@ -349,73 +501,102 @@
             <select id="psuSelect" onchange="updateAll()">
               <option value="650W Bronze,290,650">650W (~290 ر.س)</option>
               <option value="750W Gold,420,750" selected>750W Gold (~420 ر.س)</option>
-              <option value="850W Gold,540,850">850W Gold (~540 ر.س)</option>
+              <option value="850W Gold,560,850">850W Gold (~560 ر.س)</option>
             </select>
           </div>
 
           <div class="ctrl">
             <label for="caseSelect"><span>الصندوق (Case):</span></label>
             <select id="caseSelect" onchange="updateAll()">
-              <option value="Mid-Tower Airflow,270">Mid-Tower Airflow (~270 ر.س)</option>
-              <option value="Glass Showcase Case,360" selected>Glass Showcase Case (~360 ر.س)</option>
+              <option value="Mid-Tower Airflow,290">Mid-Tower Airflow (~290 ر.س)</option>
+              <option value="Glass Showcase Case,420" selected>Glass Showcase Case (~420 ر.س)</option>
             </select>
           </div>
 
           <div class="ctrl">
             <label for="monitorSelect"><span>الشاشة (Monitor):</span></label>
             <select id="monitorSelect" onchange="updateAll()">
-              <option value="24 FHD 165Hz IPS Monitor,580,1080">24" FHD 165Hz IPS (~580 ر.س)</option>
+              <option value="24 FHD 165Hz IPS Monitor,620,1080">24" FHD 165Hz IPS (~620 ر.س)</option>
               <option value="27 QHD 170Hz IPS Monitor,1050,1440" selected>27" QHD 1440p 170Hz IPS (~1,050 ر.س)</option>
-              <option value="28 4K 144Hz Gaming Monitor,1850,2160">28" 4K 144Hz Gaming (~1,850 ر.س)</option>
+              <option value="28 4K 144Hz Gaming Monitor,1950,2160">28" 4K 144Hz Gaming (~1,950 ر.س)</option>
             </select>
           </div>
         </section>
 
-        <!-- شريحة 4: الملحقات والإكسسوارات -->
-        <section class="panel" data-group="peripherals build">
+        <!-- شريحة 4: الملحقات والإكسسوارات مع حد ميزانية مستقل لكل شريحة -->
+        <section class="panel" id="sec-peripherals" data-group="peripherals build">
           <h2 class="panel-title">
-            <span>2. الملحقات والإكسسوارات (اختياري)</span>
-            <span class="badge-tag">إكمال السيت أب</span>
+            <span>2. الملحقات والإكسسوارات (حد ميزانية لكل ملحق)</span>
+            <span class="badge-tag">فلترة حسب السقف</span>
           </h2>
 
-          <div class="ctrl">
-            <label for="kbSelect"><span>الكيبورد:</span></label>
-            <select id="kbSelect" onchange="updateAll()">
-              <option value="None,0">بدون كيبورد (0 ر.س)</option>
-              <option value="Mechanical Gaming Keyboard,220" selected>كيبورد ميكانيكي (~220 ر.س)</option>
-              <option value="Wireless Custom Keyboard,380">كيبورد لاسلكي احترافي (~380 ر.س)</option>
-            </select>
+          <div class="periph-card">
+            <div class="periph-top">
+              <span class="periph-title">⌨️ شريحة الكيبورد</span>
+              <span class="periph-cap-badge" id="kbCapBadge">الحد: 400 ر.س</span>
+            </div>
+            <div class="cap-slider-row">
+              <input type="range" id="kbCapRange" min="0" max="1000" step="10" value="400" oninput="syncPeriphCap('kb', this.value)">
+              <input type="number" id="kbCapNum" class="cap-num-input" min="0" max="5000" step="10" value="400" oninput="syncPeriphCap('kb', this.value)">
+            </div>
+            <div class="ctrl">
+              <label for="kbSelect"><span>اختيار الكيبورد:</span></label>
+              <select id="kbSelect" onchange="updateAll()"></select>
+            </div>
+            <div class="periph-status" id="kbStatus"></div>
           </div>
 
-          <div class="ctrl">
-            <label for="mouseSelect"><span>الماوس:</span></label>
-            <select id="mouseSelect" onchange="updateAll()">
-              <option value="None,0">بدون ماوس (0 ر.س)</option>
-              <option value="Lightweight Gaming Mouse,170" selected>ماوس ألعاب خفيف (~170 ر.س)</option>
-              <option value="Wireless Ergonomic Mouse,290">ماوس لاسلكي مريح (~290 ر.س)</option>
-            </select>
+          <div class="periph-card">
+            <div class="periph-top">
+              <span class="periph-title">🖱️ شريحة الماوس</span>
+              <span class="periph-cap-badge" id="mouseCapBadge">الحد: 300 ر.س</span>
+            </div>
+            <div class="cap-slider-row">
+              <input type="range" id="mouseCapRange" min="0" max="1000" step="10" value="300" oninput="syncPeriphCap('mouse', this.value)">
+              <input type="number" id="mouseCapNum" class="cap-num-input" min="0" max="5000" step="10" value="300" oninput="syncPeriphCap('mouse', this.value)">
+            </div>
+            <div class="ctrl">
+              <label for="mouseSelect"><span>اختيار الماوس:</span></label>
+              <select id="mouseSelect" onchange="updateAll()"></select>
+            </div>
+            <div class="periph-status" id="mouseStatus"></div>
           </div>
 
-          <div class="ctrl">
-            <label for="headsetSelect"><span>السماعة:</span></label>
-            <select id="headsetSelect" onchange="updateAll()">
-              <option value="None,0">بدون سماعة (0 ر.س)</option>
-              <option value="Gaming Headset,210" selected>سماعة ألعاب (~210 ر.س)</option>
-              <option value="Studio Monitor Headphones,340">سماعة استوديو/مراقبة (~340 ر.س)</option>
-            </select>
+          <div class="periph-card">
+            <div class="periph-top">
+              <span class="periph-title">🎧 شريحة السماعة</span>
+              <span class="periph-cap-badge" id="headsetCapBadge">الحد: 350 ر.س</span>
+            </div>
+            <div class="cap-slider-row">
+              <input type="range" id="headsetCapRange" min="0" max="1000" step="10" value="350" oninput="syncPeriphCap('headset', this.value)">
+              <input type="number" id="headsetCapNum" class="cap-num-input" min="0" max="5000" step="10" value="350" oninput="syncPeriphCap('headset', this.value)">
+            </div>
+            <div class="ctrl">
+              <label for="headsetSelect"><span>اختيار السماعة:</span></label>
+              <select id="headsetSelect" onchange="updateAll()"></select>
+            </div>
+            <div class="periph-status" id="headsetStatus"></div>
           </div>
 
-          <div class="ctrl">
-            <label for="padSelect"><span>ماوس باد:</span></label>
-            <select id="padSelect" onchange="updateAll()">
-              <option value="None,0">بدون ماوس باد (0 ر.س)</option>
-              <option value="Desk Mat XL,85" selected>ماوس باد مكتبي كبير (~85 ر.س)</option>
-            </select>
+          <div class="periph-card">
+            <div class="periph-top">
+              <span class="periph-title">🟦 شريحة ماوس باد</span>
+              <span class="periph-cap-badge" id="padCapBadge">الحد: 150 ر.س</span>
+            </div>
+            <div class="cap-slider-row">
+              <input type="range" id="padCapRange" min="0" max="500" step="5" value="150" oninput="syncPeriphCap('pad', this.value)">
+              <input type="number" id="padCapNum" class="cap-num-input" min="0" max="2000" step="5" value="150" oninput="syncPeriphCap('pad', this.value)">
+            </div>
+            <div class="ctrl">
+              <label for="padSelect"><span>اختيار ماوس باد:</span></label>
+              <select id="padSelect" onchange="updateAll()"></select>
+            </div>
+            <div class="periph-status" id="padStatus"></div>
           </div>
         </section>
 
         <!-- شريحة 2: التجميعات الجاهزة -->
-        <section class="panel" data-group="presets">
+        <section class="panel" id="sec-presets" data-group="presets">
           <h2 class="panel-title">
             <span>3. تجميعات جاهزة بنقرة واحدة</span>
             <span class="badge-tag">تحميل وتعديل</span>
@@ -423,7 +604,7 @@
           <div class="preset-grid">
             <div class="preset-card">
               <h3>تجميعة ألعاب 1080p اقتصادية</h3>
-              <p>مناسبة لبداية قوية وسريعة للألعاب اليومية والدراسة بأقل تكلفة معقولة.</p>
+              <p>مناسبة لبداية قوية وسريعة للألعاب اليومية والدراسة ضمن ميزانية السوق الحالية.</p>
               <button type="button" class="mini-btn" onclick="applyPreset('budget')">تحميل في مُقْتَنَى</button>
             </div>
             <div class="preset-card">
@@ -538,10 +719,10 @@
         </section>
 
         <!-- شريحة 6: روابط المتاجر والردود الجاهزة للزبون -->
-        <section class="panel" data-group="links-reply advisor">
+        <section class="panel" id="sec-links-reply" data-group="links-reply advisor">
           <h2 class="panel-title">
             <span>6. روابط المتاجر والرد الجاهز للزبون</span>
-            <span class="badge-tag">للنشر والربح</span>
+            <span class="badge-tag">متاجر بيسي + متاجر كبرى</span>
           </h2>
 
           <div class="links-box" style="margin-top:0;">
@@ -555,7 +736,11 @@
               <select id="linkTargetSelect" onchange="handleLinkTargetChange()"></select>
             </div>
 
-            <div class="store-links" id="storeLinksWrap"></div>
+            <div class="links-subhead">متاجر البيسي الموثوقة:</div>
+            <div class="store-links" id="pcStoreLinksWrap"></div>
+
+            <div class="links-subhead">متاجر التسوق العامة:</div>
+            <div class="store-links" id="generalStoreLinksWrap"></div>
           </div>
 
           <div class="compare-box">
@@ -581,20 +766,20 @@
           </div>
 
           <div class="faq-item">
-            <h3>هل الأسعار نهائية وثابتة؟</h3>
-            <p>لا، جميع الأسعار تقريبية وتعتمد على متوسط السوق والعروض المتغيرة في المتاجر.</p>
+            <h3>كيف يشتغل حد الميزانية في كل ملحق؟</h3>
+            <p>كل ملحق له سقف سعر مستقل؛ متى ما خفّضت الحد، يختار النظام أنسب خيار متاح ضمن هذا الحد تلقائياً ويحسب لك المتبقي من السقف.</p>
           </div>
 
           <div class="faq-item">
-            <h3>كيف أستفيد من الروابط للربح في مُقْتَنَى؟</h3>
-            <p>بعد الاشتراك في برنامج عمولة/إحالة معتمد، يمكنك ضبط رمز الإحالة وتوجيه الزوار للبحث أو الشراء عبر الروابط مع الحفاظ على الشفافية.</p>
+            <h3>هل الأسعار نهائية وثابتة؟</h3>
+            <p>لا، جميع الأسعار تقريبية وتعتمد على متوسط السوق وتوفر المخزون والعروض المتغيرة في المتاجر السعودية.</p>
           </div>
         </section>
       </div>
     </div>
 
     <div class="disclaimer">
-      مُقْتَنَى • تنويه: الأسعار وتقديرات الأداء استرشادية وقد تختلف حسب العروض والإعدادات والمتجر. قد تتضمن بعض الروابط الخارجية روابط إحالة لدعم تشغيل المنصة.
+      مُقْتَنَى • تنويه: الأسعار وتقديرات الأداء استرشادية وقد تختلف حسب البائع وتوفر المخزون والعروض والشحن في السوق السعودي. قد تتضمن بعض الروابط الخارجية روابط إحالة لدعم تشغيل المنصة.
     </div>
   </div>
 
@@ -602,7 +787,7 @@
     const HERO_SLIDES = [
       {
         title: "مُقْتَنَى — مختبر التجميعات والشاشات",
-        desc: "منصة مُقْتَنَى لاختيار القطع والشاشات والملحقات، حساب الأسعار التقريبية، معرفة مدى القوة والفروقات، وتوليد روابط بحث للرد على الاستفسارات"
+        desc: "منصة مُقْتَنَى لاختيار القطع والشاشات والملحقات، تحديد ميزانية لكل ملحق، حساب الأسعار التقريبية في السوق السعودي، معرفة مدى القوة والفروقات، وتوليد روابط بحث لعدة متاجر"
       },
       {
         title: "مُقْتَنَى • مؤشر قوة الأداء ومقارنة الفروقات",
@@ -613,6 +798,28 @@
         desc: "ابدأ من ميزانية جاهزة أو مخصصة، وافتح روابط بحث منظمة لأي قطعة أو شاشة أو ملحق للرد السريع على الزبائن"
       }
     ];
+
+    const PERIPHERAL_CATALOG = {
+      kb: [
+        { name: "None", labelAr: "بدون كيبورد (0 ر.س)", price: 0 },
+        { name: "Mechanical Gaming Keyboard", labelAr: "كيبورد ميكانيكي (~220 ر.س)", price: 220 },
+        { name: "Wireless Custom Keyboard", labelAr: "كيبورد لاسلكي احترافي (~380 ر.س)", price: 380 }
+      ],
+      mouse: [
+        { name: "None", labelAr: "بدون ماوس (0 ر.س)", price: 0 },
+        { name: "Lightweight Gaming Mouse", labelAr: "ماوس ألعاب خفيف (~170 ر.س)", price: 170 },
+        { name: "Wireless Ergonomic Mouse", labelAr: "ماوس لاسلكي مريح (~290 ر.س)", price: 290 }
+      ],
+      headset: [
+        { name: "None", labelAr: "بدون سماعة (0 ر.س)", price: 0 },
+        { name: "Gaming Headset", labelAr: "سماعة ألعاب (~210 ر.س)", price: 210 },
+        { name: "Studio Monitor Headphones", labelAr: "سماعة استوديو/مراقبة (~340 ر.س)", price: 340 }
+      ],
+      pad: [
+        { name: "None", labelAr: "بدون ماوس باد (0 ر.س)", price: 0 },
+        { name: "Desk Mat XL", labelAr: "ماوس باد مكتبي كبير (~85 ر.س)", price: 85 }
+      ]
+    };
 
     const ITEM_NOTES = {
       "7600": {
@@ -686,6 +893,21 @@
     let pinnedLinkItem = null;
     let currentActiveItems = [];
 
+    function dismissWelcome() {
+      const ws = document.getElementById('welcomeScreen');
+      if (ws) ws.classList.add('hidden-el');
+    }
+
+    function enterMuqtana(secKey) {
+      dismissWelcome();
+      const allBtn = document.querySelector('.section-nav .nav-btn');
+      switchView('all', allBtn);
+      const target = document.getElementById(`sec-${secKey}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
     function setHeroSlide(index, btnEl) {
       const s = HERO_SLIDES[index];
       if (!s) return;
@@ -713,6 +935,57 @@
       });
     }
 
+    function setPeriphCapValues(key, val) {
+      const num = Math.max(0, Math.min(5000, Math.round(Number(val) || 0)));
+      const rangeEl = document.getElementById(`${key}CapRange`);
+      const numEl = document.getElementById(`${key}CapNum`);
+      if (rangeEl) rangeEl.value = String(Math.min(Number(rangeEl.max), num));
+      if (numEl) numEl.value = String(num);
+      return num;
+    }
+
+    function syncPeriphCap(key, val) {
+      setPeriphCapValues(key, val);
+      updateAll();
+    }
+
+    function refreshSinglePeripheral(key, preferredName) {
+      const cap = setPeriphCapValues(key, document.getElementById(`${key}CapNum`).value);
+      const selectEl = document.getElementById(`${key}Select`);
+      const badgeEl = document.getElementById(`${key}CapBadge`);
+      const statusEl = document.getElementById(`${key}Status`);
+      const catalog = PERIPHERAL_CATALOG[key];
+
+      const currentSelectedName = preferredName || (selectEl.value ? selectEl.value.split(',')[0] : null);
+      const allowedOptions = catalog.filter(item => item.price <= cap);
+
+      selectEl.innerHTML = '';
+      allowedOptions.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = `${item.name},${item.price}`;
+        opt.textContent = item.labelAr;
+        selectEl.appendChild(opt);
+      });
+
+      let chosen = allowedOptions.find(item => item.name === currentSelectedName);
+      if (!chosen) {
+        chosen = allowedOptions[allowedOptions.length - 1] || catalog[0];
+      }
+      selectEl.value = `${chosen.name},${chosen.price}`;
+
+      const diff = cap - chosen.price;
+      badgeEl.textContent = `الحد: ${cap.toLocaleString()} ر.س`;
+      if (chosen.price === 0 && cap < catalog[1].price) {
+        badgeEl.className = 'periph-cap-badge warn';
+        statusEl.textContent = `الحد الحالي (${cap.toLocaleString()} ر.س) أقل من أقل خيار متاح لهذا الملحق، فتم ضبطه على بدون اختيار.`;
+      } else {
+        badgeEl.className = 'periph-cap-badge';
+        statusEl.textContent = `المختار (~${chosen.price.toLocaleString()} ر.س) ضمن حد الميزانية — المتبقي من حد الملحق: ~${diff.toLocaleString()} ر.س.`;
+      }
+
+      return [chosen.name, chosen.price];
+    }
+
     function applyPreset(preset) {
       targetBudget = null;
       document.getElementById('customBudgetInput').value = '';
@@ -726,10 +999,14 @@
         document.getElementById('psuSelect').selectedIndex = 0;
         document.getElementById('caseSelect').selectedIndex = 0;
         document.getElementById('monitorSelect').selectedIndex = 0;
-        document.getElementById('kbSelect').selectedIndex = 1;
-        document.getElementById('mouseSelect').selectedIndex = 1;
-        document.getElementById('headsetSelect').selectedIndex = 1;
-        document.getElementById('padSelect').selectedIndex = 1;
+        setPeriphCapValues('kb', 250);
+        setPeriphCapValues('mouse', 200);
+        setPeriphCapValues('headset', 240);
+        setPeriphCapValues('pad', 100);
+        refreshSinglePeripheral('kb', 'Mechanical Gaming Keyboard');
+        refreshSinglePeripheral('mouse', 'Lightweight Gaming Mouse');
+        refreshSinglePeripheral('headset', 'Gaming Headset');
+        refreshSinglePeripheral('pad', 'Desk Mat XL');
       } else if (preset === 'mid') {
         document.getElementById('usageType').value = 'balanced';
         document.getElementById('cpuSelect').selectedIndex = 0;
@@ -739,10 +1016,14 @@
         document.getElementById('psuSelect').selectedIndex = 1;
         document.getElementById('caseSelect').selectedIndex = 0;
         document.getElementById('monitorSelect').selectedIndex = 1;
-        document.getElementById('kbSelect').selectedIndex = 1;
-        document.getElementById('mouseSelect').selectedIndex = 1;
-        document.getElementById('headsetSelect').selectedIndex = 1;
-        document.getElementById('padSelect').selectedIndex = 1;
+        setPeriphCapValues('kb', 300);
+        setPeriphCapValues('mouse', 220);
+        setPeriphCapValues('headset', 260);
+        setPeriphCapValues('pad', 120);
+        refreshSinglePeripheral('kb', 'Mechanical Gaming Keyboard');
+        refreshSinglePeripheral('mouse', 'Lightweight Gaming Mouse');
+        refreshSinglePeripheral('headset', 'Gaming Headset');
+        refreshSinglePeripheral('pad', 'Desk Mat XL');
       } else if (preset === 'high') {
         document.getElementById('usageType').value = 'gaming';
         document.getElementById('cpuSelect').selectedIndex = 1;
@@ -752,10 +1033,14 @@
         document.getElementById('psuSelect').selectedIndex = 2;
         document.getElementById('caseSelect').selectedIndex = 1;
         document.getElementById('monitorSelect').selectedIndex = 1;
-        document.getElementById('kbSelect').selectedIndex = 2;
-        document.getElementById('mouseSelect').selectedIndex = 2;
-        document.getElementById('headsetSelect').selectedIndex = 1;
-        document.getElementById('padSelect').selectedIndex = 1;
+        setPeriphCapValues('kb', 450);
+        setPeriphCapValues('mouse', 350);
+        setPeriphCapValues('headset', 300);
+        setPeriphCapValues('pad', 150);
+        refreshSinglePeripheral('kb', 'Wireless Custom Keyboard');
+        refreshSinglePeripheral('mouse', 'Wireless Ergonomic Mouse');
+        refreshSinglePeripheral('headset', 'Gaming Headset');
+        refreshSinglePeripheral('pad', 'Desk Mat XL');
       } else if (preset === 'creator') {
         document.getElementById('usageType').value = 'creator';
         document.getElementById('cpuSelect').selectedIndex = 2;
@@ -765,10 +1050,14 @@
         document.getElementById('psuSelect').selectedIndex = 1;
         document.getElementById('caseSelect').selectedIndex = 0;
         document.getElementById('monitorSelect').selectedIndex = 1;
-        document.getElementById('kbSelect').selectedIndex = 2;
-        document.getElementById('mouseSelect').selectedIndex = 2;
-        document.getElementById('headsetSelect').selectedIndex = 2;
-        document.getElementById('padSelect').selectedIndex = 1;
+        setPeriphCapValues('kb', 450);
+        setPeriphCapValues('mouse', 350);
+        setPeriphCapValues('headset', 400);
+        setPeriphCapValues('pad', 150);
+        refreshSinglePeripheral('kb', 'Wireless Custom Keyboard');
+        refreshSinglePeripheral('mouse', 'Wireless Ergonomic Mouse');
+        refreshSinglePeripheral('headset', 'Studio Monitor Headphones');
+        refreshSinglePeripheral('pad', 'Desk Mat XL');
       }
       updateAll();
     }
@@ -776,17 +1065,17 @@
     function applyCustomBudget() {
       const inputEl = document.getElementById('customBudgetInput');
       const raw = Number(inputEl.value);
-      if (!Number.isFinite(raw) || raw < 2500 || raw > 100000) {
+      if (!Number.isFinite(raw) || raw < 1000 || raw > 15000) {
         targetBudget = null;
-        document.getElementById('toastMsg').textContent = '⚠️ أدخل ميزانية بين 2,500 و 100,000 ر.س';
+        document.getElementById('toastMsg').textContent = '⚠️ أدخل ميزانية بين 1,000 و 15,000 ر.س';
         updateAll();
         return;
       }
       const cleanBudget = Math.round(raw);
       inputEl.value = String(cleanBudget);
 
-      if (cleanBudget < 4600) applyPreset('budget');
-      else if (cleanBudget < 7000) applyPreset('mid');
+      if (cleanBudget < 7200) applyPreset('budget');
+      else if (cleanBudget < 9800) applyPreset('mid');
       else applyPreset('high');
 
       targetBudget = cleanBudget;
@@ -809,9 +1098,14 @@
         : `https://www.amazon.sa/s?k=${q}`;
 
       return {
+        infiniarc: `https://infiniarc.com/?s=${q}&post_type=product`,
+        softland: `https://softland.com.sa/search?q=${q}`,
+        pcpark: `https://pc-park.com/?s=${q}&post_type=product`,
+        microless: `https://saudi.microless.com/search/?query=${q}`,
         amazon: amazonUrl,
         noon: `https://www.noon.com/saudi-ar/search/?q=${q}`,
-        google: `https://www.google.com/search?q=${q}`
+        aliexpress: `https://www.aliexpress.com/wholesale?SearchText=${q}`,
+        temu: `https://www.temu.com/sa/search_result.html?search_key=${q}`
       };
     }
 
@@ -864,11 +1158,20 @@
     function updateStoreLinks() {
       const selectedItem = document.getElementById('linkTargetSelect').value;
       const urls = buildSafeStoreUrls(selectedItem);
-      const wrap = document.getElementById('storeLinksWrap');
-      wrap.innerHTML = '';
-      wrap.appendChild(createSafeLink(urls.amazon, 'store-link link-amazon', '🛒 بحث في أمازون السعودية'));
-      wrap.appendChild(createSafeLink(urls.noon, 'store-link link-noon', '🛍️ بحث في نون'));
-      wrap.appendChild(createSafeLink(urls.google, 'store-link link-search', '🔎 أسعار ومراجعات'));
+
+      const pcWrap = document.getElementById('pcStoreLinksWrap');
+      pcWrap.innerHTML = '';
+      pcWrap.appendChild(createSafeLink(urls.infiniarc, 'store-link link-pc', '⚡ Infiniarc'));
+      pcWrap.appendChild(createSafeLink(urls.softland, 'store-link link-pc-alt', '🖥️ Softland'));
+      pcWrap.appendChild(createSafeLink(urls.pcpark, 'store-link link-pc', '🔧 PC Park'));
+      pcWrap.appendChild(createSafeLink(urls.microless, 'store-link link-pc-alt', '💾 Microless'));
+
+      const genWrap = document.getElementById('generalStoreLinksWrap');
+      genWrap.innerHTML = '';
+      genWrap.appendChild(createSafeLink(urls.amazon, 'store-link link-amazon', '🛒 أمازون السعودية'));
+      genWrap.appendChild(createSafeLink(urls.noon, 'store-link link-noon', '🛍️ نون'));
+      genWrap.appendChild(createSafeLink(urls.aliexpress, 'store-link link-ali', '🌐 علي إكسبريس'));
+      genWrap.appendChild(createSafeLink(urls.temu, 'store-link link-temu', '🏷️ تيمو'));
     }
 
     function renderPartsSummary(allItems) {
@@ -904,10 +1207,10 @@
       const [caseName, casePrice] = document.getElementById('caseSelect').value.split(',');
       const [monName, monPrice, monRes] = document.getElementById('monitorSelect').value.split(',');
 
-      const [kbName, kbPrice] = document.getElementById('kbSelect').value.split(',');
-      const [mouseName, mousePrice] = document.getElementById('mouseSelect').value.split(',');
-      const [headsetName, headsetPrice] = document.getElementById('headsetSelect').value.split(',');
-      const [padName, padPrice] = document.getElementById('padSelect').value.split(',');
+      const [kbName, kbPrice] = refreshSinglePeripheral('kb');
+      const [mouseName, mousePrice] = refreshSinglePeripheral('mouse');
+      const [headsetName, headsetPrice] = refreshSinglePeripheral('headset');
+      const [padName, padPrice] = refreshSinglePeripheral('pad');
 
       const pcItems = [
         ["المعالج", cpuName, Number(cpuPrice)],
@@ -1042,10 +1345,17 @@
       const replyText =
 `مُقْتَنَى — بخصوص (${selectedItem}):
 • ${reach}${extraInfo}
-• مؤشر قوة التجميعة الحالية: ${power} | الإجمالي التقريبي الكامل: ${grandTotal} (الأسعار تقريبية).
-• روابط بحث سريعة:
+• مؤشر قوة التجميعة الحالية: ${power} | الإجمالي التقريبي الكامل: ${grandTotal} (الأسعار تقريبية حسب السوق).
+• متاجر بيسي موثوقة:
+- Infiniarc: ${urls.infiniarc}
+- Softland: ${urls.softland}
+- PC Park: ${urls.pcpark}
+- Microless: ${urls.microless}
+• متاجر إضافية:
 - أمازون السعودية: ${urls.amazon}
-- نون: ${urls.noon}`;
+- نون: ${urls.noon}
+- علي إكسبريس: ${urls.aliexpress}
+- تيمو: ${urls.temu}`;
 
       document.getElementById('customerReplyBox').value = replyText;
     }
@@ -1069,10 +1379,10 @@
       if (!currentActiveItems.length) return;
       const block = currentActiveItems.map(([label, name, price]) => {
         const u = buildSafeStoreUrls(name);
-        return `• ${label}: ${name} (~${price.toLocaleString()} ر.س)\n  أمازون: ${u.amazon}\n  نون: ${u.noon}`;
+        return `• ${label}: ${name} (~${price.toLocaleString()} ر.س)\n  Infiniarc: ${u.infiniarc}\n  Softland: ${u.softland}\n  PC Park: ${u.pcpark}\n  Microless: ${u.microless}\n  أمازون: ${u.amazon}\n  نون: ${u.noon}\n  علي إكسبريس: ${u.aliexpress}\n  تيمو: ${u.temu}`;
       }).join('\n\n');
 
-      const text = `🔗 روابط قطع التجميعة في مُقْتَنَى (أسعار تقريبية):\n\n${block}`;
+      const text = `🔗 روابط قطع التجميعة في مُقْتَنَى (أسعار استرشادية):\n\n${block}`;
       copyTextToClipboard(text, '✅ تم نسخ روابط جميع قطع التجميعة الحالية!');
     }
 
@@ -1086,10 +1396,14 @@
       const selectedItem = document.getElementById('linkTargetSelect').value;
       const links = buildSafeStoreUrls(selectedItem);
 
-      const text = `🖥️ تجميعتي في مُقْتَنَى:\n${lines.join('\n')}\n• قوة التجميعة: ${power}\n• ${reach}\n• البيسي فقط: ${pcOnly} | بيسي + شاشة: ${pcMon} | الإجمالي الكامل: ${grandTotal}\n• روابط (${selectedItem}):\n- أمازون: ${links.amazon}\n- نون: ${links.noon}`;
+      const text = `🖥️ تجميعتي في مُقْتَنَى:\n${lines.join('\n')}\n• قوة التجميعة: ${power}\n• ${reach}\n• البيسي فقط: ${pcOnly} | بيسي + شاشة: ${pcMon} | الإجمالي الكامل: ${grandTotal}\n• روابط (${selectedItem}):\n- Infiniarc: ${links.infiniarc}\n- Softland: ${links.softland}\n- PC Park: ${links.pcpark}\n- Microless: ${links.microless}\n- أمازون: ${links.amazon}\n- نون: ${links.noon}\n- علي إكسبريس: ${links.aliexpress}\n- تيمو: ${links.temu}`;
       copyTextToClipboard(text, '✅ تم نسخ ملخص التجميعة الكامل من مُقْتَنَى!');
     }
 
+    refreshSinglePeripheral('kb', 'Mechanical Gaming Keyboard');
+    refreshSinglePeripheral('mouse', 'Lightweight Gaming Mouse');
+    refreshSinglePeripheral('headset', 'Gaming Headset');
+    refreshSinglePeripheral('pad', 'Desk Mat XL');
     updateAll();
     renderComparison();
   </script>
