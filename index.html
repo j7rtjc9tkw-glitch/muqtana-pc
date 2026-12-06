@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>مُقْتَنَى | مختبر تجميعات البيسي والشاشات والملحقات</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #f8fafc;
+      padding: 22px 16px 46px;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(circle at 12% 35%, rgba(52, 211, 153, 0.08), transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    .wrap { max-width: 1220px; margin: auto; }
+
+    .hero-slide {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.94), rgba(15, 23, 42, 0.88));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+    .brand-mark {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero-slide h1 { margin: 0 0 8px; color: #38bdf8; font-size: 28px; }
+    .hero-slide p { margin: 0 auto 14px; color: #cbd5e1; font-size: 14px; max-width: 760px; line-height: 1.7; }
+
+    .slide-dots { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .slide-pill {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid #263244;
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .slide-pill.active, .slide-pill:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .section-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .nav-btn {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid #263244;
+      color: #e2e8f0;
+      padding: 9px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: bold;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      background: #38bdf8;
+      color: #070b14;
+      border-color: #38bdf8;
+    }
+
+    .budget-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 820px) { .budget-bar { grid-template-columns: repeat(2, 1fr); } }
+    .budget-btn {
+      background: rgba(17, 24, 39, 0.92); border: 1px solid #263244; color: #e2e8f0;
+      padding: 12px 10px; border-radius: 12px; cursor: pointer; text-align: center;
+      transition: 0.15s; font-size: 13px;
+    }
+    .budget-btn:hover { border-color: #38bdf8; transform: translateY(-1px); }
+    .budget-btn strong { display: block; color: #38bdf8; font-size: 14px; margin-bottom: 3px; }
+    .budget-btn span { color: #94a3b8; font-size: 11.5px; }
+
+    .grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+    .panel + .panel { margin-top: 16px; }
+    .panel-title {
+      margin: 0 0 14px; font-size: 16px; color: #e2e8f0;
+      border-bottom: 1px solid #1f2937; padding-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge-tag {
+      font-size: 11px; background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 999px;
+    }
+
+    .ctrl { margin-bottom: 13px; }
+    .ctrl:last-child { margin-bottom: 0; }
+    label { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
+    select, input[type="number"], input[type="text"], textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      background: #090d16; color: #fff; border: 1px solid #374151; font-size: 13px;
+    }
+    textarea { min-height: 120px; line-height: 1.65; resize: vertical; }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: #38bdf8; }
+
+    .custom-budget-row { display: flex; gap: 8px; }
+    .custom-budget-row button {
+      padding: 0 14px; border: none; border-radius: 8px; background: #38bdf8;
+      color: #090d16; font-weight: bold; cursor: pointer; white-space: nowrap; font-size: 13px;
+    }
+    .custom-budget-row button:hover { background: #0ea5e9; }
+
+    .summary-box {
+      background: rgba(9, 13, 22, 0.92); border: 1px solid #1f2937; border-radius: 12px; padding: 16px;
+    }
+    .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px; }
+    .sub-total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-size: 12.5px; color: #94a3b8; flex-wrap: wrap; gap: 6px;
+    }
+    .total-label { font-size: 14px; color: #cbd5e1; }
+    .total-price { font-size: 25px; font-weight: bold; color: #34d399; }
+
+    .power-card {
+      background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 12px; margin: 12px 0;
+    }
+    .power-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 8px; }
+    .power-score { font-weight: bold; color: #38bdf8; font-size: 15px; }
+    .bar-bg { width: 100%; height: 9px; background: #090d16; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 75%; background: linear-gradient(90deg, #38bdf8, #34d399); border-radius: 999px; transition: width 0.25s; }
+    .power-reach { font-size: 12px; color: #fbbf24; margin-top: 8px; line-height: 1.55; }
+
+    .part-list { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; }
+    .part-list li {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid #151e2e; color: #e2e8f0;
+    }
+    .part-list li:last-child { border-bottom: none; }
+    .part-price { color: #38bdf8; font-weight: bold; white-space: nowrap; }
+
+    .alert-box {
+      margin-top: 12px; padding: 11px 13px; border-radius: 10px; font-size: 12.5px; line-height: 1.65;
+      background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.35); color: #fde68a;
+    }
+    .alert-ok {
+      background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35); color: #a7f3d0;
+    }
+
+    .compare-box, .links-box, .preset-card, .fps-card, .faq-item {
+      background: rgba(9, 13, 22, 0.92); border: 1px solid #1f2937; border-radius: 12px; padding: 14px; margin-top: 12px;
+    }
+    .compare-title { font-size: 14px; font-weight: bold; color: #38bdf8; margin: 0 0 8px; }
+    .compare-text { font-size: 13px; color: #cbd5e1; line-height: 1.75; margin: 0; white-space: pre-line; }
+
+    .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .preset-grid { grid-template-columns: 1fr; } }
+    .preset-card h3 { margin: 0 0 5px; font-size: 14px; color: #38bdf8; }
+    .preset-card p { margin: 0 0 10px; font-size: 12px; color: #94a3b8; line-height: 1.55; }
+    .mini-btn {
+      padding: 7px 11px; border: none; border-radius: 8px; background: #1e293b; color: #f8fafc;
+      border: 1px solid #334155; cursor: pointer; font-size: 12px; font-weight: bold;
+    }
+    .mini-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+
+    .fps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    @media (max-width: 600px) { .fps-grid { grid-template-columns: 1fr; } }
+    .fps-box {
+      background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 10px; text-align: center;
+    }
+    .fps-box strong { display: block; color: #93c5fd; font-size: 12px; margin-bottom: 4px; }
+    .fps-box span { color: #34d399; font-weight: bold; font-size: 13px; }
+
+    .store-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .store-link {
+      display: inline-block; text-decoration: none; font-size: 12px; font-weight: bold;
+      padding: 8px 12px; border-radius: 8px; transition: 0.15s;
+    }
+    .link-amazon { background: #f59e0b; color: #090d16; }
+    .link-amazon:hover { background: #d97706; }
+    .link-noon { background: #fde047; color: #090d16; }
+    .link-noon:hover { background: #facc15; }
+    .link-search { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .link-search:hover { border-color: #38bdf8; }
+
+    .faq-item h3 { margin: 0 0 6px; font-size: 13.5px; color: #38bdf8; }
+    .faq-item p { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.65; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+
+    .btn {
+      width: 100%; padding: 11px; border: none; border-radius: 9px; font-weight: bold;
+      cursor: pointer; font-size: 13px; background: #38bdf8; color: #090d16; margin-top: 10px;
+    }
+    .btn:hover { background: #0ea5e9; }
+    .btn-secondary {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+    }
+    .btn-secondary:hover { background: #273549; }
+
+    .toast { font-size: 12px; color: #34d399; text-align: center; margin-top: 8px; min-height: 18px; }
+    .disclaimer {
+      margin-top: 22px; text-align: center; font-size: 12px; color: #94a3b8; line-height: 1.65;
+    }
+    .hidden-el { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- شريحة تعريفية تفاعلية -->
+    <header class="hero-slide">
+      <div class="brand-mark">مُقْتَنَى • اختيارات مدروسة للبيسي والشاشات</div>
+      <h1 id="heroTitle">مُقْتَنَى — مختبر التجميعات والشاشات</h1>
+      <p id="heroDesc">منصة مُقْتَنَى لاختيار القطع والشاشات والملحقات، حساب الأسعار التقريبية، معرفة مدى القوة والفروقات، وتوليد روابط بحث للرد على الاستفسارات</p>
+      <div class="slide-dots">
+        <button type="button" class="slide-pill active" onclick="setHeroSlide(0, this)">1. تجميعات + شاشات + ملحقات</button>
+        <button type="button" class="slide-pill" onclick="setHeroSlide(1, this)">2. مؤشر القوة ومقارنة الفروقات</button>
+        <button type="button" class="slide-pill" onclick="setHeroSlide(2, this)">3. ميزانيات وروابط وردود جاهزة</button>
+      </div>
+    </header>
+
+    <!-- شريط التنقل بين الشرائح والتقسيمات -->
+    <nav class="section-nav" aria-label="أقسام منصة مقتنى">
+      <button type="button" class="nav-btn active" onclick="switchView('all', this)">عرض الكل</button>
+      <button type="button" class="nav-btn" onclick="switchView('build', this)">التجميعات والشاشات</button>
+      <button type="button" class="nav-btn" onclick="switchView('presets', this)">الميزانيات والتجميعات الجاهزة</button>
+      <button type="button" class="nav-btn" onclick="switchView('advisor', this)">المستشار والمقارنة</button>
+      <button type="button" class="nav-btn" onclick="switchView('peripherals', this)">الملحقات والإكسسوارات</button>
+      <button type="button" class="nav-btn" onclick="switchView('performance', this)">التوافق والأداء</button>
+      <button type="button" class="nav-btn" onclick="switchView('links-reply', this)">روابط المتاجر والردود</button>
+      <button type="button" class="nav-btn" onclick="switchView('faq', this)">الأسئلة الشائعة</button>
+    </nav>
+
+    <!-- شريط الميزانيات السريعة -->
+    <div class="budget-bar" data-group="presets build">
+      <button type="button" class="budget-btn" onclick="applyPreset('budget')">
+        <strong>اقتصادية (~3,500 ر.س)</strong>
+        <span>ألعاب 1080p واستخدام يومي</span>
+      </button>
+      <button type="button" class="budget-btn" onclick="applyPreset('mid')">
+        <strong>متوازنة (~5,600 ر.س)</strong>
+        <span>أداء قوي لـ 1440p وتعدد مهام</span>
+      </button>
+      <button type="button" class="budget-btn" onclick="applyPreset('high')">
+        <strong>عليا (~7,500 ر.س)</strong>
+        <span>ألعاب ثقيلة، 4K، ومونتاج</span>
+      </button>
+      <button type="button" class="budget-btn" onclick="applyPreset('creator')">
+        <strong>إنتاج ومونتاج (~6,500 ر.س)</strong>
+        <span>تركيز على المعالج والرام والتخزين</span>
+      </button>
+    </div>
+
+    <div class="grid">
+      <!-- العمود الرئيسي: بناء التجميعة + الملحقات + التجميعات الجاهزة -->
+      <div>
+        <!-- شريحة 1: بناء التجميعة والشاشة -->
+        <section class="panel" data-group="build">
+          <h2 class="panel-title">
+            <span>1. اختر قطع التجميعة والشاشة</span>
+            <span class="badge-tag">أسعار تقريبية</span>
+          </h2>
+
+          <div class="ctrl">
+            <label for="customBudgetInput"><span>ميزانية تقريبية مخصصة (من 2,500 إلى 100,000 ر.س):</span></label>
+            <div class="custom-budget-row">
+              <input type="number" id="customBudgetInput" placeholder="مثال: 6000" min="2500" max="100000" step="100">
+              <button type="button" onclick="applyCustomBudget()">تطبيق</button>
+            </div>
+          </div>
+
+          <div class="ctrl">
+            <label for="usageType"><span>الاستخدام الأساسي:</span></label>
+            <select id="usageType" onchange="updateAll()">
+              <option value="gaming" selected>ألعاب تنافسية و AAA</option>
+              <option value="creator">مونتاج، تصميم، وإنتاج محتوى</option>
+              <option value="balanced">متوازن (ألعاب + دراسة/عمل)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="cpuSelect"><span>المعالج (CPU):</span></label>
+            <select id="cpuSelect" onchange="updateAll()">
+              <option value="Ryzen 5 7600,820,65,74">Ryzen 5 7600 (~820 ر.س — قوة 74/100)</option>
+              <option value="Ryzen 7 7800X3D,1650,120,91" selected>Ryzen 7 7800X3D (~1,650 ر.س — قوة 91/100)</option>
+              <option value="Core i7-14700K,1580,253,89">Core i7-14700K (~1,580 ر.س — قوة 89/100)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="gpuSelect"><span>كرت الشاشة (GPU):</span></label>
+            <select id="gpuSelect" onchange="updateAll()">
+              <option value="RTX 4060 8GB,1250,115,68">RTX 4060 8GB (~1,250 ر.س — قوة 68/100)</option>
+              <option value="RX 7800 XT 16GB,2050,263,84" selected>RX 7800 XT 16GB (~2,050 ر.س — قوة 84/100)</option>
+              <option value="RTX 4070 Super 12GB,2450,220,89">RTX 4070 Super 12GB (~2,450 ر.س — قوة 89/100)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="ramSelect"><span>الرام (RAM):</span></label>
+            <select id="ramSelect" onchange="updateAll()">
+              <option value="16GB DDR5 (2x8GB),260,10,70">16GB DDR5 (~260 ر.س)</option>
+              <option value="32GB DDR5 (2x16GB),450,15,88" selected>32GB DDR5 (~450 ر.س)</option>
+              <option value="64GB DDR5 (2x32GB),820,25,96">64GB DDR5 (~820 ر.س)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="ssdSelect"><span>التخزين (NVMe SSD):</span></label>
+            <select id="ssdSelect" onchange="updateAll()">
+              <option value="1TB NVMe Gen4,280,10">1TB NVMe Gen4 (~280 ر.س)</option>
+              <option value="2TB NVMe Gen4,520,12" selected>2TB NVMe Gen4 (~520 ر.س)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="psuSelect"><span>مزود الطاقة (PSU):</span></label>
+            <select id="psuSelect" onchange="updateAll()">
+              <option value="650W Bronze,290,650">650W (~290 ر.س)</option>
+              <option value="750W Gold,420,750" selected>750W Gold (~420 ر.س)</option>
+              <option value="850W Gold,540,850">850W Gold (~540 ر.س)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="caseSelect"><span>الصندوق (Case):</span></label>
+            <select id="caseSelect" onchange="updateAll()">
+              <option value="Mid-Tower Airflow,270">Mid-Tower Airflow (~270 ر.س)</option>
+              <option value="Glass Showcase Case,360" selected>Glass Showcase Case (~360 ر.س)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="monitorSelect"><span>الشاشة (Monitor):</span></label>
+            <select id="monitorSelect" onchange="updateAll()">
+              <option value="24 FHD 165Hz IPS Monitor,580,1080">24" FHD 165Hz IPS (~580 ر.س)</option>
+              <option value="27 QHD 170Hz IPS Monitor,1050,1440" selected>27" QHD 1440p 170Hz IPS (~1,050 ر.س)</option>
+              <option value="28 4K 144Hz Gaming Monitor,1850,2160">28" 4K 144Hz Gaming (~1,850 ر.س)</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- شريحة 4: الملحقات والإكسسوارات -->
+        <section class="panel" data-group="peripherals build">
+          <h2 class="panel-title">
+            <span>2. الملحقات والإكسسوارات (اختياري)</span>
+            <span class="badge-tag">إكمال السيت أب</span>
+          </h2>
+
+          <div class="ctrl">
+            <label for="kbSelect"><span>الكيبورد:</span></label>
+            <select id="kbSelect" onchange="updateAll()">
+              <option value="None,0">بدون كيبورد (0 ر.س)</option>
+              <option value="Mechanical Gaming Keyboard,220" selected>كيبورد ميكانيكي (~220 ر.س)</option>
+              <option value="Wireless Custom Keyboard,380">كيبورد لاسلكي احترافي (~380 ر.س)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="mouseSelect"><span>الماوس:</span></label>
+            <select id="mouseSelect" onchange="updateAll()">
+              <option value="None,0">بدون ماوس (0 ر.س)</option>
+              <option value="Lightweight Gaming Mouse,170" selected>ماوس ألعاب خفيف (~170 ر.س)</option>
+              <option value="Wireless Ergonomic Mouse,290">ماوس لاسلكي مريح (~290 ر.س)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="headsetSelect"><span>السماعة:</span></label>
+            <select id="headsetSelect" onchange="updateAll()">
+              <option value="None,0">بدون سماعة (0 ر.س)</option>
+              <option value="Gaming Headset,210" selected>سماعة ألعاب (~210 ر.س)</option>
+              <option value="Studio Monitor Headphones,340">سماعة استوديو/مراقبة (~340 ر.س)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="padSelect"><span>ماوس باد:</span></label>
+            <select id="padSelect" onchange="updateAll()">
+              <option value="None,0">بدون ماوس باد (0 ر.س)</option>
+              <option value="Desk Mat XL,85" selected>ماوس باد مكتبي كبير (~85 ر.س)</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- شريحة 2: التجميعات الجاهزة -->
+        <section class="panel" data-group="presets">
+          <h2 class="panel-title">
+            <span>3. تجميعات جاهزة بنقرة واحدة</span>
+            <span class="badge-tag">تحميل وتعديل</span>
+          </h2>
+          <div class="preset-grid">
+            <div class="preset-card">
+              <h3>تجميعة ألعاب 1080p اقتصادية</h3>
+              <p>مناسبة لبداية قوية وسريعة للألعاب اليومية والدراسة بأقل تكلفة معقولة.</p>
+              <button type="button" class="mini-btn" onclick="applyPreset('budget')">تحميل في مُقْتَنَى</button>
+            </div>
+            <div class="preset-card">
+              <h3>تجميعة 1440p متوازنة</h3>
+              <p>توازن ممتاز بين السعر والقوة للألعاب والعمل اليومي مع شاشة 1440p.</p>
+              <button type="button" class="mini-btn" onclick="applyPreset('mid')">تحميل في مُقْتَنَى</button>
+            </div>
+            <div class="preset-card">
+              <h3>تجميعة أداء عالي وألعاب ثقيلة</h3>
+              <p>قوة عالية لفريمات ممتازة ودعم مريح للدقات العالية والألعاب الحديثة.</p>
+              <button type="button" class="mini-btn" onclick="applyPreset('high')">تحميل في مُقْتَنَى</button>
+            </div>
+            <div class="preset-card">
+              <h3>تجميعة مونتاج وإنتاج محتوى</h3>
+              <p>تركيز على المعالج وسعة الرام والتخزين لتسريع برامج المونتاج والعمل.</p>
+              <button type="button" class="mini-btn" onclick="applyPreset('creator')">تحميل في مُقْتَنَى</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- العمود الجانبي: الملخص + الأداء + المستشار + الروابط والردود + الأسئلة الشائعة -->
+      <div>
+        <!-- شريحة 5: الملخص والتوافق والأداء -->
+        <section class="panel" data-group="build performance">
+          <h2 class="panel-title">
+            <span>4. الملخص والقوة والتوافق والأداء</span>
+            <span class="badge-tag" id="tierBadge">متوازن</span>
+          </h2>
+
+          <div class="summary-box">
+            <div class="total-row">
+              <span class="total-label">الإجمالي الكامل (بيسي + شاشة + ملحقات):</span>
+              <span class="total-price" id="grandTotalPrice">0 ر.س</span>
+            </div>
+            <div class="sub-total-row">
+              <span>صندوق البيسي فقط: <strong id="pcOnlyPrice" style="color:#cbd5e1;">0 ر.س</strong></span>
+              <span>بيسي + شاشة: <strong id="pcMonitorPrice" style="color:#cbd5e1;">0 ر.س</strong></span>
+            </div>
+
+            <div class="power-card">
+              <div class="power-head">
+                <span>مؤشر قوة التجميعة:</span>
+                <span class="power-score" id="powerScoreText">87 / 100</span>
+              </div>
+              <div class="bar-bg">
+                <div class="bar-fill" id="powerBar"></div>
+              </div>
+              <div class="power-reach" id="powerReachText"></div>
+            </div>
+
+            <div class="fps-card">
+              <div style="font-size:12.5px; color:#cbd5e1; font-weight:bold;">تقدير الأداء الاسترشادي حسب الدقة:</div>
+              <div class="fps-grid">
+                <div class="fps-box">
+                  <strong>1080p</strong>
+                  <span id="est1080">ممتاز</span>
+                </div>
+                <div class="fps-box">
+                  <strong>1440p</strong>
+                  <span id="est1440">قوي</span>
+                </div>
+                <div class="fps-box">
+                  <strong>4K / إنتاج</strong>
+                  <span id="est4k">حسب الإعدادات</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="part-list" id="partsSummary"></ul>
+            <div class="alert-box" id="compatBox"></div>
+          </div>
+        </section>
+
+        <!-- شريحة 3: المستشار ومقارنة الفروقات -->
+        <section class="panel" data-group="advisor">
+          <h2 class="panel-title">
+            <span>5. المستشار: الفروقات ومدى القوة</span>
+            <span class="badge-tag">مقارنة فورية</span>
+          </h2>
+
+          <div class="two-col">
+            <div class="ctrl">
+              <label for="cmpA"><span>القطعة الأولى:</span></label>
+              <select id="cmpA" onchange="renderComparison()">
+                <option value="7800x3d">Ryzen 7 7800X3D</option>
+                <option value="14700k">Core i7-14700K</option>
+                <option value="7600">Ryzen 5 7600</option>
+                <option value="4070s">RTX 4070 Super</option>
+                <option value="7800xt">RX 7800 XT</option>
+                <option value="4060">RTX 4060 8GB</option>
+              </select>
+            </div>
+
+            <div class="ctrl">
+              <label for="cmpB"><span>القطعة الثانية:</span></label>
+              <select id="cmpB" onchange="renderComparison()">
+                <option value="14700k" selected>Core i7-14700K</option>
+                <option value="7800x3d">Ryzen 7 7800X3D</option>
+                <option value="7600">Ryzen 5 7600</option>
+                <option value="7800xt">RX 7800 XT</option>
+                <option value="4070s">RTX 4070 Super</option>
+                <option value="4060">RTX 4060 8GB</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="compare-box">
+            <p class="compare-title" id="cmpTitle">تحليل الفروقات ومدى القوة</p>
+            <p class="compare-text" id="cmpBody"></p>
+          </div>
+        </section>
+
+        <!-- شريحة 6: روابط المتاجر والردود الجاهزة للزبون -->
+        <section class="panel" data-group="links-reply advisor">
+          <h2 class="panel-title">
+            <span>6. روابط المتاجر والرد الجاهز للزبون</span>
+            <span class="badge-tag">للنشر والربح</span>
+          </h2>
+
+          <div class="links-box" style="margin-top:0;">
+            <div class="ctrl">
+              <label for="affiliateTagInput"><span>رمز إحالة أمازون (اختياري للمعاينة — مثال: tag-20):</span></label>
+              <input type="text" id="affiliateTagInput" placeholder="اتركه فارغاً أو أدخل رمز الإحالة" oninput="updateStoreLinks(); buildCustomerReply();">
+            </div>
+
+            <div class="ctrl">
+              <label for="linkTargetSelect"><span>اختر قطعة أو شاشة أو ملحق لتوليد روابطه:</span></label>
+              <select id="linkTargetSelect" onchange="handleLinkTargetChange()"></select>
+            </div>
+
+            <div class="store-links" id="storeLinksWrap"></div>
+          </div>
+
+          <div class="compare-box">
+            <label for="customerReplyBox"><span>رسالة رد جاهزة للزبون (تتحدث تلقائياً وتقدر تعدّلها قبل النسخ):</span></label>
+            <textarea id="customerReplyBox"></textarea>
+            <button type="button" class="btn" onclick="copyCustomerReply()">📋 نسخ الرد الجاهز للزبون</button>
+            <button type="button" class="btn btn-secondary" onclick="copyAllBuildLinks()">🔗 نسخ روابط جميع قطع التجميعة</button>
+            <button type="button" class="btn btn-secondary" onclick="copyFullBuildSummary()">📄 نسخ ملخص التجميعة الكامل</button>
+            <div class="toast" id="toastMsg"></div>
+          </div>
+        </section>
+
+        <!-- شريحة 7: الأسئلة الشائعة -->
+        <section class="panel" data-group="faq">
+          <h2 class="panel-title">
+            <span>7. الأسئلة الشائعة</span>
+            <span class="badge-tag">دليل سريع</span>
+          </h2>
+
+          <div class="faq-item">
+            <h3>وش يعني مؤشر القوة (من 100)؟</h3>
+            <p>مقياس تقديري يجمع قوة المعالج وكرت الشاشة والذاكرة لتوضيح مدى جاهزية التجميعة للدقات المختلفة والألعاب أو المهام الثقيلة.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>هل الأسعار نهائية وثابتة؟</h3>
+            <p>لا، جميع الأسعار تقريبية وتعتمد على متوسط السوق والعروض المتغيرة في المتاجر.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>كيف أستفيد من الروابط للربح في مُقْتَنَى؟</h3>
+            <p>بعد الاشتراك في برنامج عمولة/إحالة معتمد، يمكنك ضبط رمز الإحالة وتوجيه الزوار للبحث أو الشراء عبر الروابط مع الحفاظ على الشفافية.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      مُقْتَنَى • تنويه: الأسعار وتقديرات الأداء استرشادية وقد تختلف حسب العروض والإعدادات والمتجر. قد تتضمن بعض الروابط الخارجية روابط إحالة لدعم تشغيل المنصة.
+    </div>
+  </div>
+
+  <script>
+    const HERO_SLIDES = [
+      {
+        title: "مُقْتَنَى — مختبر التجميعات والشاشات",
+        desc: "منصة مُقْتَنَى لاختيار القطع والشاشات والملحقات، حساب الأسعار التقريبية، معرفة مدى القوة والفروقات، وتوليد روابط بحث للرد على الاستفسارات"
+      },
+      {
+        title: "مُقْتَنَى • مؤشر قوة الأداء ومقارنة الفروقات",
+        desc: "تعرّف على مستوى قوة التجميعة من 100 وإلى وين توصل في الدقات والألعاب والمونتاج مع مقارنة مباشرة بين القطع"
+      },
+      {
+        title: "مُقْتَنَى • ميزانيات وروابط متاجر وردود جاهزة",
+        desc: "ابدأ من ميزانية جاهزة أو مخصصة، وافتح روابط بحث منظمة لأي قطعة أو شاشة أو ملحق للرد السريع على الزبائن"
+      }
+    ];
+
+    const ITEM_NOTES = {
+      "7600": {
+        name: "Ryzen 5 7600",
+        power: "74 / 100",
+        reach: "يوصل لأداء ممتاز في ألعاب 1080p و1440p المتوسطة مع حرارة منخفضة جداً وسعر اقتصادي.",
+        diff: "أقل أنوية وسعراً من 7800X3D و14700K، لكنه يعطي قيمة عالية جداً مقابل السعر في الألعاب العادية والاستخدام اليومي."
+      },
+      "7800x3d": {
+        name: "Ryzen 7 7800X3D",
+        power: "91 / 100",
+        reach: "قوي جداً في الألعاب التنافسية (فريمات عالية وثابتة) ويدعم كروت قوية على 1440p و4K بدون عنق زجاجة ملحوظ.",
+        diff: "يتفوق بوضوح في الألعاب بفضل ذاكرة الكاش الكبيرة واستهلاك الطاقة الأقل، بينما يتفوق i7-14700K في المونتاج والرندر الثقيل."
+      },
+      "14700k": {
+        name: "Core i7-14700K",
+        power: "89 / 100",
+        reach: "يوصل لمستوى عالٍ في الألعاب والمونتاج والعمل المتعدد والبرمجة، لكنه يحتاج مبرد قوي ومزود طاقة كافٍ.",
+        diff: "أنوية أكثر وأداء أعلى في المهام الإنتاجية والمونتاج مقارنة بـ 7800X3D، مقابل حرارة واستهلاك طاقة أعلى."
+      },
+      "4060": {
+        name: "RTX 4060 8GB",
+        power: "68 / 100",
+        reach: "مناسب لألعاب 1080p عالية إلى متوسطة مع DLSS، وقد يواجه ضغطاً في الألعاب الثقيلة على 1440p بسبب ذاكرة 8GB.",
+        diff: "أقل تكلفة واستهلاكاً للطاقة من RX 7800 XT وRTX 4070 Super، لكن أداؤه الخام وذاكرته أقل."
+      },
+      "7800xt": {
+        name: "RX 7800 XT",
+        power: "84 / 100",
+        reach: "قوي جداً على دقة 1440p بإعدادات عالية مع ذاكرة 16GB تساعد في الألعاب الحديثة وضخامة الخامات.",
+        diff: "يوفر ذاكرة 16GB وقيمة قوية مقابل السعر مقارنة بـ RTX 4070 Super (12GB)، بينما يتفوق كرت إنفيديا في تتبع الأشعة وبعض برامج الإنتاج."
+      },
+      "4070s": {
+        name: "RTX 4070 Super",
+        power: "89 / 100",
+        reach: "قوي جداً على 1440p وأداء جيد على 4K مع DLSS، ومناسب لمن يريد تتبع أشعة أو برامج تعتمد على CUDA.",
+        diff: "أقوى في تتبع الأشعة وتقنيات DLSS وبعض تطبيقات المونتاج مقارنة بـ RX 7800 XT، مقابل سعر أعلى وذاكرة 12GB."
+      }
+    };
+
+    const ALLOWED_ITEMS = new Set([
+      "Ryzen 5 7600",
+      "Ryzen 7 7800X3D",
+      "Core i7-14700K",
+      "RTX 4060 8GB",
+      "RX 7800 XT 16GB",
+      "RTX 4070 Super 12GB",
+      "16GB DDR5 (2x8GB)",
+      "32GB DDR5 (2x16GB)",
+      "64GB DDR5 (2x32GB)",
+      "1TB NVMe Gen4",
+      "2TB NVMe Gen4",
+      "650W Bronze",
+      "750W Gold",
+      "850W Gold",
+      "Mid-Tower Airflow",
+      "Glass Showcase Case",
+      "24 FHD 165Hz IPS Monitor",
+      "27 QHD 170Hz IPS Monitor",
+      "28 4K 144Hz Gaming Monitor",
+      "Mechanical Gaming Keyboard",
+      "Wireless Custom Keyboard",
+      "Lightweight Gaming Mouse",
+      "Wireless Ergonomic Mouse",
+      "Gaming Headset",
+      "Studio Monitor Headphones",
+      "Desk Mat XL"
+    ]);
+
+    let targetBudget = null;
+    let pinnedLinkItem = null;
+    let currentActiveItems = [];
+
+    function setHeroSlide(index, btnEl) {
+      const s = HERO_SLIDES[index];
+      if (!s) return;
+      document.getElementById('heroTitle').textContent = s.title;
+      document.getElementById('heroDesc').textContent = s.desc;
+      document.querySelectorAll('.slide-pill').forEach(el => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function switchView(mode, btnEl) {
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      document.querySelectorAll('[data-group]').forEach(el => {
+        if (mode === 'all') {
+          el.classList.remove('hidden-el');
+          return;
+        }
+        const groups = el.getAttribute('data-group').split(/\s+/);
+        if (groups.includes(mode)) {
+          el.classList.remove('hidden-el');
+        } else {
+          el.classList.add('hidden-el');
+        }
+      });
+    }
+
+    function applyPreset(preset) {
+      targetBudget = null;
+      document.getElementById('customBudgetInput').value = '';
+
+      if (preset === 'budget') {
+        document.getElementById('usageType').value = 'gaming';
+        document.getElementById('cpuSelect').selectedIndex = 0;
+        document.getElementById('gpuSelect').selectedIndex = 0;
+        document.getElementById('ramSelect').selectedIndex = 0;
+        document.getElementById('ssdSelect').selectedIndex = 0;
+        document.getElementById('psuSelect').selectedIndex = 0;
+        document.getElementById('caseSelect').selectedIndex = 0;
+        document.getElementById('monitorSelect').selectedIndex = 0;
+        document.getElementById('kbSelect').selectedIndex = 1;
+        document.getElementById('mouseSelect').selectedIndex = 1;
+        document.getElementById('headsetSelect').selectedIndex = 1;
+        document.getElementById('padSelect').selectedIndex = 1;
+      } else if (preset === 'mid') {
+        document.getElementById('usageType').value = 'balanced';
+        document.getElementById('cpuSelect').selectedIndex = 0;
+        document.getElementById('gpuSelect').selectedIndex = 1;
+        document.getElementById('ramSelect').selectedIndex = 1;
+        document.getElementById('ssdSelect').selectedIndex = 1;
+        document.getElementById('psuSelect').selectedIndex = 1;
+        document.getElementById('caseSelect').selectedIndex = 0;
+        document.getElementById('monitorSelect').selectedIndex = 1;
+        document.getElementById('kbSelect').selectedIndex = 1;
+        document.getElementById('mouseSelect').selectedIndex = 1;
+        document.getElementById('headsetSelect').selectedIndex = 1;
+        document.getElementById('padSelect').selectedIndex = 1;
+      } else if (preset === 'high') {
+        document.getElementById('usageType').value = 'gaming';
+        document.getElementById('cpuSelect').selectedIndex = 1;
+        document.getElementById('gpuSelect').selectedIndex = 2;
+        document.getElementById('ramSelect').selectedIndex = 1;
+        document.getElementById('ssdSelect').selectedIndex = 1;
+        document.getElementById('psuSelect').selectedIndex = 2;
+        document.getElementById('caseSelect').selectedIndex = 1;
+        document.getElementById('monitorSelect').selectedIndex = 1;
+        document.getElementById('kbSelect').selectedIndex = 2;
+        document.getElementById('mouseSelect').selectedIndex = 2;
+        document.getElementById('headsetSelect').selectedIndex = 1;
+        document.getElementById('padSelect').selectedIndex = 1;
+      } else if (preset === 'creator') {
+        document.getElementById('usageType').value = 'creator';
+        document.getElementById('cpuSelect').selectedIndex = 2;
+        document.getElementById('gpuSelect').selectedIndex = 1;
+        document.getElementById('ramSelect').selectedIndex = 2;
+        document.getElementById('ssdSelect').selectedIndex = 1;
+        document.getElementById('psuSelect').selectedIndex = 1;
+        document.getElementById('caseSelect').selectedIndex = 0;
+        document.getElementById('monitorSelect').selectedIndex = 1;
+        document.getElementById('kbSelect').selectedIndex = 2;
+        document.getElementById('mouseSelect').selectedIndex = 2;
+        document.getElementById('headsetSelect').selectedIndex = 2;
+        document.getElementById('padSelect').selectedIndex = 1;
+      }
+      updateAll();
+    }
+
+    function applyCustomBudget() {
+      const inputEl = document.getElementById('customBudgetInput');
+      const raw = Number(inputEl.value);
+      if (!Number.isFinite(raw) || raw < 2500 || raw > 100000) {
+        targetBudget = null;
+        document.getElementById('toastMsg').textContent = '⚠️ أدخل ميزانية بين 2,500 و 100,000 ر.س';
+        updateAll();
+        return;
+      }
+      const cleanBudget = Math.round(raw);
+      inputEl.value = String(cleanBudget);
+
+      if (cleanBudget < 4600) applyPreset('budget');
+      else if (cleanBudget < 7000) applyPreset('mid');
+      else applyPreset('high');
+
+      targetBudget = cleanBudget;
+      document.getElementById('toastMsg').textContent = '';
+      updateAll();
+    }
+
+    function sanitizeTag(rawTag) {
+      const cleaned = (rawTag || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      return cleaned.slice(0, 32);
+    }
+
+    function buildSafeStoreUrls(itemName) {
+      const safeName = ALLOWED_ITEMS.has(itemName) ? itemName : "PC parts";
+      const q = encodeURIComponent(safeName);
+      const tag = sanitizeTag(document.getElementById('affiliateTagInput').value);
+
+      const amazonUrl = tag
+        ? `https://www.amazon.sa/s?k=${q}&tag=${encodeURIComponent(tag)}`
+        : `https://www.amazon.sa/s?k=${q}`;
+
+      return {
+        amazon: amazonUrl,
+        noon: `https://www.noon.com/saudi-ar/search/?q=${q}`,
+        google: `https://www.google.com/search?q=${q}`
+      };
+    }
+
+    function handleLinkTargetChange() {
+      const sel = document.getElementById('linkTargetSelect');
+      if (sel && ALLOWED_ITEMS.has(sel.value)) {
+        pinnedLinkItem = sel.value;
+      }
+      updateStoreLinks();
+      buildCustomerReply();
+    }
+
+    function populateLinkSelector(items) {
+      const sel = document.getElementById('linkTargetSelect');
+      const activeItems = items.filter(([label, name, price]) => !(price === 0 && name === 'None') && ALLOWED_ITEMS.has(name));
+      currentActiveItems = activeItems;
+
+      const candidate = pinnedLinkItem || sel.value;
+      sel.innerHTML = '';
+
+      activeItems.forEach(([label, name]) => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = `${label}: ${name}`;
+        sel.appendChild(opt);
+      });
+
+      const existsInCurrent = activeItems.some(([, name]) => name === candidate);
+      if (candidate && existsInCurrent) {
+        sel.value = candidate;
+        pinnedLinkItem = candidate;
+      } else if (activeItems.length > 0) {
+        sel.value = activeItems[0][1];
+        pinnedLinkItem = activeItems[0][1];
+      }
+
+      updateStoreLinks();
+    }
+
+    function createSafeLink(href, className, text) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.className = className;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer nofollow';
+      a.textContent = text;
+      return a;
+    }
+
+    function updateStoreLinks() {
+      const selectedItem = document.getElementById('linkTargetSelect').value;
+      const urls = buildSafeStoreUrls(selectedItem);
+      const wrap = document.getElementById('storeLinksWrap');
+      wrap.innerHTML = '';
+      wrap.appendChild(createSafeLink(urls.amazon, 'store-link link-amazon', '🛒 بحث في أمازون السعودية'));
+      wrap.appendChild(createSafeLink(urls.noon, 'store-link link-noon', '🛍️ بحث في نون'));
+      wrap.appendChild(createSafeLink(urls.google, 'store-link link-search', '🔎 أسعار ومراجعات'));
+    }
+
+    function renderPartsSummary(allItems) {
+      const ul = document.getElementById('partsSummary');
+      ul.innerHTML = '';
+
+      allItems.forEach(([label, name, price]) => {
+        if (price === 0 && name === 'None') return;
+        const li = document.createElement('li');
+        const left = document.createElement('span');
+        const strong = document.createElement('strong');
+        strong.textContent = `${label}: `;
+        left.appendChild(strong);
+        left.appendChild(document.createTextNode(name));
+
+        const right = document.createElement('span');
+        right.className = 'part-price';
+        right.textContent = `~${price.toLocaleString()} ر.س`;
+
+        li.appendChild(left);
+        li.appendChild(right);
+        ul.appendChild(li);
+      });
+    }
+
+    function updateAll() {
+      const usage = document.getElementById('usageType').value;
+      const [cpuName, cpuPrice, cpuW, cpuPow] = document.getElementById('cpuSelect').value.split(',');
+      const [gpuName, gpuPrice, gpuW, gpuPow] = document.getElementById('gpuSelect').value.split(',');
+      const [ramName, ramPrice, , ramPow] = document.getElementById('ramSelect').value.split(',');
+      const [ssdName, ssdPrice] = document.getElementById('ssdSelect').value.split(',');
+      const [psuName, psuPrice, psuCap] = document.getElementById('psuSelect').value.split(',');
+      const [caseName, casePrice] = document.getElementById('caseSelect').value.split(',');
+      const [monName, monPrice, monRes] = document.getElementById('monitorSelect').value.split(',');
+
+      const [kbName, kbPrice] = document.getElementById('kbSelect').value.split(',');
+      const [mouseName, mousePrice] = document.getElementById('mouseSelect').value.split(',');
+      const [headsetName, headsetPrice] = document.getElementById('headsetSelect').value.split(',');
+      const [padName, padPrice] = document.getElementById('padSelect').value.split(',');
+
+      const pcItems = [
+        ["المعالج", cpuName, Number(cpuPrice)],
+        ["كرت الشاشة", gpuName, Number(gpuPrice)],
+        ["الرام", ramName, Number(ramPrice)],
+        ["التخزين", ssdName, Number(ssdPrice)],
+        ["مزود الطاقة", psuName, Number(psuPrice)],
+        ["الصندوق", caseName, Number(casePrice)]
+      ];
+
+      const peripheralItems = [
+        ["الكيبورد", kbName, Number(kbPrice)],
+        ["الماوس", mouseName, Number(mousePrice)],
+        ["السماعة", headsetName, Number(headsetPrice)],
+        ["ماوس باد", padName, Number(padPrice)]
+      ];
+
+      const pcTotal = pcItems.reduce((sum, x) => sum + x[2], 0);
+      const pcPlusMonitor = pcTotal + Number(monPrice);
+      const periphTotal = peripheralItems.reduce((sum, x) => sum + x[2], 0);
+      const grandTotal = pcPlusMonitor + periphTotal;
+
+      document.getElementById('pcOnlyPrice').textContent = `~${pcTotal.toLocaleString()} ر.س`;
+      document.getElementById('pcMonitorPrice').textContent = `~${pcPlusMonitor.toLocaleString()} ر.س`;
+      document.getElementById('grandTotalPrice').textContent = `~${grandTotal.toLocaleString()} ر.س`;
+
+      const overallPower = Math.max(10, Math.min(100, Math.round((Number(cpuPow) * 0.4) + (Number(gpuPow) * 0.45) + (Number(ramPow) * 0.15))));
+      document.getElementById('powerScoreText').textContent = `${overallPower} / 100`;
+      document.getElementById('powerBar').style.width = `${overallPower}%`;
+
+      let reachMsg = "";
+      let badgeLabel = "متوازن";
+      if (overallPower >= 85) {
+        badgeLabel = "أداء عالي";
+        reachMsg = "مدى القوة: ممتاز لـ 1440p بإعدادات عالية وفريمات قوية، وقادر على 4K في كثير من الألعاب والمهام الثقيلة.";
+        document.getElementById('est1080').textContent = "عالي جداً";
+        document.getElementById('est1440').textContent = "ممتاز";
+        document.getElementById('est4k').textContent = "قوي / مناسب";
+      } else if (overallPower >= 75) {
+        badgeLabel = "متوازن";
+        reachMsg = "مدى القوة: قوي ومناسب جداً لـ 1080p عالي و1440p متوازن مع سلاسة جيدة في الاستخدام اليومي والألعاب.";
+        document.getElementById('est1080').textContent = "ممتاز";
+        document.getElementById('est1440').textContent = "قوي / متوازن";
+        document.getElementById('est4k').textContent = "محدود / تقنيات رفع";
+      } else {
+        badgeLabel = "اقتصادي";
+        reachMsg = "مدى القوة: اقتصادي عملي مثالي لـ 1080p والاستخدام اليومي، ويُفضل رفع الكرت أو المعالج إذا هدفك 1440p ثقيل.";
+        document.getElementById('est1080').textContent = "جيد إلى ممتاز";
+        document.getElementById('est1440').textContent = "متوسط / مخفّض";
+        document.getElementById('est4k').textContent = "غير موصى به";
+      }
+      document.getElementById('tierBadge').textContent = badgeLabel;
+      document.getElementById('powerReachText').textContent = reachMsg;
+
+      const allItems = [...pcItems, ["الشاشة", monName, Number(monPrice)], ...peripheralItems];
+      renderPartsSummary(allItems);
+
+      const estDraw = Number(cpuW) + Number(gpuW) + 90;
+      const psuWatt = Number(psuCap);
+      const compatBox = document.getElementById('compatBox');
+
+      let messages = [];
+      let isOk = true;
+
+      if (targetBudget !== null) {
+        const diff = grandTotal - targetBudget;
+        if (diff > 0) {
+          messages.push(`الإجمالي الكامل أعلى من ميزانيتك (${targetBudget.toLocaleString()} ر.س) بحوالي ${diff.toLocaleString()} ر.س تقريباً.`);
+        } else {
+          messages.push(`الإجمالي الكامل ضمن ميزانيتك (${targetBudget.toLocaleString()} ر.س) ويبقى لك هامش تقريبي ${Math.abs(diff).toLocaleString()} ر.س.`);
+        }
+      }
+
+      if (Number(monRes) >= 1440 && Number(gpuPow) < 75) {
+        isOk = false;
+        messages.push("الشاشة المختارة بدقة أعلى من الفئة المعتادة لهذا الكرت في الألعاب الثقيلة؛ يُنصح برفع كرت الشاشة أو اختيار شاشة 1080p.");
+      }
+
+      if (psuWatt < estDraw + 100) {
+        isOk = false;
+        messages.push(`الاستهلاك التقديري (~${estDraw}W) قريب من قدرة المزود (${psuWatt}W)، يُنصح برفع قدرة مزود الطاقة لهامش أمان أفضل.`);
+      } else {
+        messages.push(`قدرة مزود الطاقة (${psuWatt}W) مناسبة للاستهلاك التقديري (~${estDraw}W).`);
+      }
+
+      if (usage === 'creator' && ramName.startsWith('16GB')) {
+        messages.push("للمونتاج والإنتاجية يُفضل رفع الرام إلى 32GB أو 64GB لتفادي عنق الزجاجة.");
+      }
+
+      compatBox.className = isOk ? 'alert-box alert-ok' : 'alert-box';
+      compatBox.innerHTML = '';
+      messages.forEach((msg, idx) => {
+        if (idx > 0) compatBox.appendChild(document.createElement('br'));
+        compatBox.appendChild(document.createTextNode(msg));
+      });
+
+      populateLinkSelector(allItems);
+      buildCustomerReply();
+    }
+
+    function renderComparison() {
+      const aKey = document.getElementById('cmpA').value;
+      const bKey = document.getElementById('cmpB').value;
+      const titleEl = document.getElementById('cmpTitle');
+      const bodyEl = document.getElementById('cmpBody');
+
+      if (!ITEM_NOTES[aKey] || !ITEM_NOTES[bKey]) return;
+
+      if (aKey === bKey) {
+        const item = ITEM_NOTES[aKey];
+        titleEl.textContent = `${item.name} (قوة ${item.power})`;
+        bodyEl.textContent = `مدى القوة: ${item.reach}\n\nالفرق والأداء: ${item.diff}`;
+        return;
+      }
+
+      const a = ITEM_NOTES[aKey];
+      const b = ITEM_NOTES[bKey];
+      titleEl.textContent = `${a.name} مقابل ${b.name}`;
+      bodyEl.textContent = `• ${a.name} (قوة ${a.power}): ${a.reach} ${a.diff}\n\n• ${b.name} (قوة ${b.power}): ${b.reach} ${b.diff}`;
+    }
+
+    function buildCustomerReply() {
+      const selectedItem = document.getElementById('linkTargetSelect').value || "RX 7800 XT 16GB";
+      const urls = buildSafeStoreUrls(selectedItem);
+      const power = document.getElementById('powerScoreText').textContent;
+      const grandTotal = document.getElementById('grandTotalPrice').textContent;
+      const reach = document.getElementById('powerReachText').textContent;
+
+      const noteEntry = Object.values(ITEM_NOTES).find(x => x.name === selectedItem);
+      const extraInfo = noteEntry ? `\n• ${noteEntry.reach} ${noteEntry.diff}` : "";
+
+      const replyText =
+`مُقْتَنَى — بخصوص (${selectedItem}):
+• ${reach}${extraInfo}
+• مؤشر قوة التجميعة الحالية: ${power} | الإجمالي التقريبي الكامل: ${grandTotal} (الأسعار تقريبية).
+• روابط بحث سريعة:
+- أمازون السعودية: ${urls.amazon}
+- نون: ${urls.noon}`;
+
+      document.getElementById('customerReplyBox').value = replyText;
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          document.getElementById('toastMsg').textContent = successMsg;
+        }).catch(() => {
+          document.getElementById('toastMsg').textContent = '⚠️ يمكنك تحديد النص ونسخه يدوياً.';
+        });
+      }
+    }
+
+    function copyCustomerReply() {
+      const txt = document.getElementById('customerReplyBox').value;
+      copyTextToClipboard(txt, '✅ تم نسخ الرد الجاهز من مُقْتَنَى مع الروابط!');
+    }
+
+    function copyAllBuildLinks() {
+      if (!currentActiveItems.length) return;
+      const block = currentActiveItems.map(([label, name, price]) => {
+        const u = buildSafeStoreUrls(name);
+        return `• ${label}: ${name} (~${price.toLocaleString()} ر.س)\n  أمازون: ${u.amazon}\n  نون: ${u.noon}`;
+      }).join('\n\n');
+
+      const text = `🔗 روابط قطع التجميعة في مُقْتَنَى (أسعار تقريبية):\n\n${block}`;
+      copyTextToClipboard(text, '✅ تم نسخ روابط جميع قطع التجميعة الحالية!');
+    }
+
+    function copyFullBuildSummary() {
+      const grandTotal = document.getElementById('grandTotalPrice').textContent;
+      const pcOnly = document.getElementById('pcOnlyPrice').textContent;
+      const pcMon = document.getElementById('pcMonitorPrice').textContent;
+      const power = document.getElementById('powerScoreText').textContent;
+      const reach = document.getElementById('powerReachText').textContent;
+      const lines = Array.from(document.querySelectorAll('#partsSummary li')).map(li => "• " + li.textContent.replace(/\s+/g, ' ').trim());
+      const selectedItem = document.getElementById('linkTargetSelect').value;
+      const links = buildSafeStoreUrls(selectedItem);
+
+      const text = `🖥️ تجميعتي في مُقْتَنَى:\n${lines.join('\n')}\n• قوة التجميعة: ${power}\n• ${reach}\n• البيسي فقط: ${pcOnly} | بيسي + شاشة: ${pcMon} | الإجمالي الكامل: ${grandTotal}\n• روابط (${selectedItem}):\n- أمازون: ${links.amazon}\n- نون: ${links.noon}`;
+      copyTextToClipboard(text, '✅ تم نسخ ملخص التجميعة الكامل من مُقْتَنَى!');
+    }
+
+    updateAll();
+    renderComparison();
+  </script>
+</body>
+</html>
